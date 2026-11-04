@@ -13,6 +13,31 @@ interface MenuCardProps {
 
 export const MenuCard: React.FC<MenuCardProps> = ({ item, language, categoryLabel, currency, onAddToCart }) => {
   const isRTL = language === 'ar';
+  const SUPABASE_STORAGE_BASE = `${import.meta.env.VITE_SUPABASE_URL}/storage/v1/object/public/menu-images`;
+
+  const [imageSrc, setImageSrc] = React.useState(item.imageUrl);
+  const [imageFailed, setImageFailed] = React.useState(false);
+  const [triedFallback, setTriedFallback] = React.useState(false);
+
+  // Reset state when the item changes
+  React.useEffect(() => {
+    setImageSrc(item.imageUrl);
+    setImageFailed(false);
+    setTriedFallback(false);
+  }, [item.imageUrl]);
+
+  const handleImageError = () => {
+    if (!triedFallback && imageSrc) {
+      // Image not found on Surge — try Supabase storage as fallback (new admin upload)
+      const filename = imageSrc.split('/').pop();
+      if (filename) {
+        setImageSrc(`${SUPABASE_STORAGE_BASE}/menu/${filename}`);
+        setTriedFallback(true);
+        return;
+      }
+    }
+    setImageFailed(true);
+  };
 
   const getName = () => {
     if (language === 'ar' && item.nameAr) return item.nameAr;
@@ -32,7 +57,7 @@ export const MenuCard: React.FC<MenuCardProps> = ({ item, language, categoryLabe
     return variant.name;
   };
 
-  // Calculate display price: use discount if available, otherwise price. 
+  // Calculate display price: use discount if available, otherwise price.
   // If price is 0 (variant-based item), find the lowest price from variants.
   let displayPrice = item.discountPrice || item.price;
   if (displayPrice === 0 && item.variants && item.variants.length > 0) {
@@ -46,10 +71,11 @@ export const MenuCard: React.FC<MenuCardProps> = ({ item, language, categoryLabe
     <div className="bg-white dark:bg-charcoal-900 rounded-2xl overflow-hidden shadow-[0_4px_20px_rgba(60,30,20,0.06)] dark:shadow-[0_4px_20px_rgba(0,0,0,0.35)] flex flex-col h-full border border-cream-200/50 dark:border-charcoal-800 card-lift">
       {/* Image Area */}
       <div className="h-48 sm:h-60 overflow-hidden relative">
-        {item.imageUrl ? (
+        {imageSrc && !imageFailed ? (
           <img
-            src={item.imageUrl}
+            src={imageSrc}
             alt={getName()}
+            onError={handleImageError}
             className="w-full h-full object-cover img-zoom"
           />
         ) : (

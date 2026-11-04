@@ -11,6 +11,7 @@ CREATE TABLE IF NOT EXISTS categories (
     name TEXT NOT NULL,
     name_ar TEXT,
     name_tr TEXT,
+    branch_id TEXT DEFAULT 'syria',
     created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
@@ -31,6 +32,7 @@ CREATE TABLE IF NOT EXISTS menu_items (
     name_tr TEXT,
     description_tr TEXT,
     sub_items JSONB DEFAULT '[]',
+    branch_id TEXT DEFAULT 'syria',
     created_at TIMESTAMPTZ DEFAULT NOW()
 );
 

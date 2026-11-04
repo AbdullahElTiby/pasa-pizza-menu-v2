@@ -76,3 +76,4 @@ skills-lock.json
 *.zip
 package-lock.json
 metadata.json
+_public_root_backup/

@@ -1,0 +1,2 @@
+ALTER TABLE menu_items ALTER COLUMN price DROP NOT NULL;
+ALTER TABLE menu_items ALTER COLUMN description DROP NOT NULL;

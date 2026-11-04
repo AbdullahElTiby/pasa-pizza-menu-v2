@@ -14,14 +14,14 @@ interface BranchSelectorProps {
 const SyriaFlag = () => (
   <div className="relative">
     <div className="absolute inset-0 bg-brand-500/20 rounded-2xl blur-xl scale-110" />
-    <img src="/syria.jpg" alt="Syria Flag" className="relative w-20 h-12 md:w-24 md:h-14 rounded-xl shadow-lg ring-2 ring-white/20 object-cover" />
+    <img src="/syria.jpg?v=2" alt="Syria Flag" className="relative w-20 h-12 md:w-24 md:h-14 rounded-xl shadow-lg ring-2 ring-white/20 object-cover" />
   </div>
 );
 
 const TurkeyFlag = () => (
   <div className="relative">
     <div className="absolute inset-0 bg-brand-500/20 rounded-2xl blur-xl scale-110" />
-    <img src="/turkey.jpg" alt="Turkey Flag" className="relative w-20 h-12 md:w-24 md:h-14 rounded-xl shadow-lg ring-2 ring-white/20 object-cover" />
+    <img src="/turkey.jpg?v=2" alt="Turkey Flag" className="relative w-20 h-12 md:w-24 md:h-14 rounded-xl shadow-lg ring-2 ring-white/20 object-cover" />
   </div>
 );
 
@@ -46,7 +46,7 @@ export const BranchSelector: React.FC<BranchSelectorProps> = ({ onSelect, isDark
         <div className="text-center mb-4 sm:mb-10">
           <div className="flex flex-col items-center gap-1 sm:gap-3">
             <div className="w-20 sm:w-32 md:w-40 flex items-center justify-center">
-              <img src="/logo1.png?v=2" alt="Pasa Pizzeria" className="w-full h-auto object-contain" />
+              <img src="/logo1.png?v=3" alt="Pasa Pizzeria" className="w-full h-auto object-contain" />
             </div>
           </div>
           <p className={`text-xs sm:text-base md:text-lg font-light mt-2 sm:mt-5 ${isDarkMode ? 'text-cream-400' : 'text-charcoal-500'}`}>

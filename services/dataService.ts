@@ -1,6 +1,32 @@
 import { getSupabaseClient } from '../config/branches';
 import { MenuItem, Category } from '../types';
 
+const SUPABASE_STORAGE_BASE = `${import.meta.env.VITE_SUPABASE_URL}/storage/v1/object/public/menu-images`;
+
+/**
+ * Rewrite image URLs to serve from Surge (same domain) instead of Supabase Storage.
+ * - pasapizzeria.com/filename → /menu-images/filename (served from Surge)
+ * - Supabase storage URLs → /menu-images/filename (served from Surge)
+ * - Unknown URLs are kept as-is (fallback for newly uploaded images not yet deployed)
+ */
+const fixImageUrl = (url: string | null | undefined): string => {
+    if (!url) return '';
+
+    // Rewrite pasapizzeria.com/filename → /menu-images/filename
+    const siteMatch = url.match(/^https?:\/\/(?:www\.)?pasapizzeria\.com\/(.+)$/);
+    if (siteMatch) {
+        return `/menu-images/${siteMatch[1]}`;
+    }
+
+    // Rewrite Supabase storage URLs → /menu-images/filename
+    const supabaseMatch = url.match(/\/storage\/v1\/object\/public\/menu-images\/(?:menu|turkey)\/(.+)$/);
+    if (supabaseMatch) {
+        return `/menu-images/${supabaseMatch[1]}`;
+    }
+
+    return url;
+};
+
 // Data mapping helpers
 const mapMenuItemFromSupabase = (item: any): MenuItem => ({
     id: item.id || '',
@@ -9,7 +35,7 @@ const mapMenuItemFromSupabase = (item: any): MenuItem => ({
     price: item.price || 0,
     discountPrice: item.discount_price,
     category: item.category_id || '',
-    imageUrl: item.image_url || '',
+    imageUrl: fixImageUrl(item.image_url),
     isPopular: item.is_popular || false,
     nameAr: item.name_ar,
     descriptionAr: item.description_ar,

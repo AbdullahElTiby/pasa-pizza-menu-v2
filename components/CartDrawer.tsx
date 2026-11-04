@@ -94,6 +94,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                                                 <img
                                                     src={item.imageUrl}
                                                     alt={getItemName()}
+                                                    onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
                                                     className="w-full h-full object-cover"
                                                 />
                                             </div>

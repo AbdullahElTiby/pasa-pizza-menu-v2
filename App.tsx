@@ -45,10 +45,24 @@ const App: React.FC = () => {
         localStorage.setItem(BRANCH_STORAGE_KEY, branchId);
         return branchId;
       }
-      return null;
+      return localStorage.getItem(BRANCH_STORAGE_KEY);
     }
     return null;
   });
+
+  useEffect(() => {
+    const handleHashChange = () => {
+      const hash = window.location.hash;
+      const match = hash.match(/^#\/(syria|turkey)$/);
+      if (match) {
+        const branchId = match[1];
+        localStorage.setItem(BRANCH_STORAGE_KEY, branchId);
+        setActiveBranch(branchId);
+      }
+    };
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
   const [showBranchSelector, setShowBranchSelector] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -360,7 +374,7 @@ const App: React.FC = () => {
 
         <div className="relative z-10 text-center max-w-lg">
           <div className="w-28 sm:w-36 mx-auto mb-6 sm:mb-8">
-            <img src="/logo1.png?v=2" alt="Pasa Pizzeria" className="w-full h-auto object-contain" />
+            <img src="/logo1.png?v=3" alt="Pasa Pizzeria" className="w-full h-auto object-contain" />
           </div>
 
           <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-black mb-3 sm:mb-4 tracking-tight">
@@ -410,7 +424,7 @@ const App: React.FC = () => {
         <div className="max-w-7xl mx-auto px-2 md:px-4 flex justify-between items-center gap-1 md:gap-2">
           <div className="flex-shrink-0">
             <div className="flex items-center">
-              <img src="/logo1.png?v=2" alt="Pasa Pizzeria" className="h-10 sm:h-12 md:h-16 w-auto object-contain" />
+              <img src="/logo1.png?v=3" alt="Pasa Pizzeria" className="h-10 sm:h-12 md:h-16 w-auto object-contain" />
             </div>
           </div>
 
