@@ -77,3 +77,9 @@ skills-lock.json
 package-lock.json
 metadata.json
 _public_root_backup/
+
+# Added by backup (caches / >95MB GitHub limit)
+*.jks
+*.keystore
+keystore.properties
+key.properties
